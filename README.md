@@ -58,7 +58,3 @@ flowchart LR
 ## Contributing
 
 This repository is preserved for reference and is not actively maintained. Issues or pull requests may not be reviewed.
-
-## License
-
-[MIT](LICENSE). Any course-provided prompts, data, or library code remain subject to their original terms.
