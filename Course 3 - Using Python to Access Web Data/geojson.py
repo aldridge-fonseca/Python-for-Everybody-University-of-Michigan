@@ -1,11 +1,6 @@
-import urllib
-import ssl
+import urllib.parse
+import urllib.request
 import json
-
-# Ignore SSL certificate errors
-ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
 
 api_key = 42
 serviceurl = 'http://py4e-data.dr-chuck.net/json?'
@@ -19,8 +14,7 @@ parms['key'] = api_key
 url = serviceurl + urllib.parse.urlencode(parms)
 
 print("Retrieving: " + url)
-# js = json.loads(urllib.request.urlopen(url, context=ctx).read().decode())
-uh = urllib.request.urlopen(url, context=ctx)
+uh = urllib.request.urlopen(url)
 data = uh.read().decode()
 print('Retrieved', len(data), 'characters')
 
