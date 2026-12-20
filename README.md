@@ -46,6 +46,16 @@ flowchart LR
     library["Library.xml (not included)"] -.-> tracks["tracks.py"] --> trackdb[("Databases/trackdb.sqlite")]
 ```
 
+## Known issues
+
+The code here is kept exactly as it was submitted. These bugs were found during a 2026 review and deliberately **not** fixed in the archived code:
+
+- Some Course 3 web-data scripts (for example `bs4/BeautifulSoup.py`) use `urllib.request` after only `import urllib`, which can fail with `AttributeError`.
+- Those scripts disable HTTPS certificate verification, as the original course material did. Do not copy that pattern.
+- The link-following exercise in `BeautifulSoup2.py` can follow one more link than requested.
+
+Tested fixes are preserved, unmerged, on the [`fix/web-exercise-imports`](https://github.com/aldridge-fonseca/Python-for-Everybody-University-of-Michigan/tree/fix/web-exercise-imports) branch ([pull request #2](https://github.com/aldridge-fonseca/Python-for-Everybody-University-of-Michigan/pull/2)), if you ever need working versions.
+
 ## Limitations
 
 - This is not a tested or packaged application; scripts are preserved as coursework exercises.
